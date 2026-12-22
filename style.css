@@ -142,3 +142,7 @@ dialog button { cursor: pointer; border: 0; background: transparent; font-size: 
   .profile-lines { max-height: min(160px, max(54px, 23cqh)); }
 }
 .education-entry { font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+
+.decode-illustrations :is(.portrait, .robot-scene, .interest-art):not(.illustration-decoded) {
+  opacity: 0;
+}

@@ -154,3 +154,7 @@
 @media (prefers-reduced-motion: reduce) {
   .drone-scene { animation: none; }
 }
+
+/* Give the static image and the canvas the same white point. */
+.robot-scene { background: #fff; filter: brightness(1.035); }
+.ems-scene img, .ems-scene canvas { filter: none; }

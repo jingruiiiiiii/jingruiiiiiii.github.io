@@ -99,3 +99,7 @@
 @media (max-width: 600px) {
   .interest { width: 96%; }
 }
+
+.interest-art { background: #fff; }
+.music-art { filter: brightness(1.045); }
+.sports-art { filter: saturate(1.16) contrast(1.035) brightness(1.04); }
