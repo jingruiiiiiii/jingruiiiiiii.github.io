@@ -103,3 +103,20 @@
 .interest-art { background: #fff; }
 .music-art { filter: brightness(1.045); }
 .sports-art { filter: saturate(1.16) contrast(1.035) brightness(1.04); }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .interests {
+    width: min(94%, 460px);
+    height: min(100%, 580px);
+    align-self: center;
+    padding-block: 8px;
+    gap: 8px;
+  }
+  .interest { width: 100%; gap: 4px; }
+  .sports { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .music { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .sports-art { scale: none; translate: none; }
+  .sports .interest-copy, .music .interest-copy { justify-self: stretch; translate: none; }
+  .interest h1, .interest h2 { margin-bottom: 6px; }
+  .interest h1, .interest h2, .interest p { font-size: clamp(11px, 3.1vw, 14px); }
+}

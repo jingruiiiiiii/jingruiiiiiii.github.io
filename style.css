@@ -146,3 +146,17 @@ dialog button { cursor: pointer; border: 0; background: transparent; font-size: 
 .decode-illustrations :is(.portrait, .robot-scene, .interest-art):not(.illustration-decoded) {
   opacity: 0;
 }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  body { height: 100vh; height: 100dvh; background: #fff; }
+  header { padding-top: 12px; }
+  nav a, nav button { padding-block: 9px; }
+  .robot-scene, .interest-art {
+    -webkit-mask-image: radial-gradient(ellipse 75% 76% at center, #000 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 76% at center, #000 68%, transparent 100%);
+  }
+}
