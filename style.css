@@ -160,3 +160,33 @@ html {
     mask-image: radial-gradient(ellipse 75% 76% at center, #000 68%, transparent 100%);
   }
 }
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.page-loading .page-loader { opacity: 1; pointer-events: auto; }
+.page-loading body > :is(header, main) { visibility: hidden; }
+.page-loader::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border: 3px solid #dceaf4;
+  border-top-color: #285b86;
+  border-radius: 50%;
+  animation: page-loader-spin .8s linear infinite;
+}
+@keyframes page-loader-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-loader { transition: none; }
+  .page-loader::before { animation: none; }
+}
