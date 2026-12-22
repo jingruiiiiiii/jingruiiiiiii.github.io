@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于 RGB-D 视觉感知的四足机器人自主跟随控制系统 | 朱景睿</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<script src="project-motion.js" defer></script>
+</head>
+<body class="project-page">
+<header>
+  <nav aria-label="主目录">
+    <a href="index.html">主页</a>
+    <a href="project-1.html" aria-current="page">有趣的项目经历</a>
+    <a href="interests.html">不一样的我</a>
+  </nav>
+</header>
+<main class="project">
+  <div class="project-heading">
+    <h1>基于 RGB-D 视觉感知的四足机器人自主跟随控制系统</h1>
+    <p>核心成员 | 新加坡国立大学苏州研究院(NUSRI) | 2026.10-2027.5</p>
+  </div>
+  <div class="project-layout">
+    <figure class="robot-scene">
+      <img src="a52aafe302251defb6d40d781256ee6a.jpg" alt="女孩坐在桌前操作笔记本电脑，旁边是一台四足机器人">
+      <canvas width="1672" height="941" aria-hidden="true"></canvas>
+    </figure>
+    <div class="project-copy">
+      <p>基于 <strong>Unitree Go2 EDU</strong>、Jetson Orin Nano 与 Intel RealSense D435i 搭建四足机器人自主跟随系统，软硬件<strong>集成 Python、Linux、OpenCV、Unitree SDK2/DDS，部署端侧算法并执行实时运动控制</strong>。</p>
+      <p>基于 YOLO11n 与 ByteTrack 目标检测和追踪算法，结合颜色特征识别与 RGB-D 深度感知实现目标相对位置估计；基于图像视觉伺服（<strong>IBVS</strong>）思想设计双通道比例控制器，引入控制死区、速度限幅及分段速度门控机制，实现<strong>纵向距离与水平偏航的闭环控制</strong>。</p>
+      <p>进一步设计五种速度协调控制策略，开展感知误差特性分析与控制参数设计，完成基础自主跟随控制系统的<strong>真机</strong>闭环验证。</p>
+    </div>
+  </div>
+  <a class="project-turn next" href="project-2.html" aria-label="下一个项目" title="下一个项目"></a>
+</main>
+</body>
+</html>

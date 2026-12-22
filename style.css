@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #292440;
+  background: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+header { display: flex; justify-content: center; padding: clamp(8px, 3.5dvh, 28px) 8px 0; }
+nav, dialog {
+  background: #ffffff9e;
+  border: 1px solid #fff;
+  box-shadow: 0 12px 38px #48366516, inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
+}
+nav {
+  display: flex;
+  gap: 4px;
+  border-radius: 100px;
+  padding: 5px;
+  color: #285b86;
+  box-shadow: 0 12px 38px #285b8616, inset 0 1px 0 #fff;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+nav a, nav button {
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav a, nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 100px;
+  padding: 11px clamp(9px, 2vw, 23px);
+  font-size: clamp(12px, 2.9vw, 15px);
+}
+nav [aria-current], nav a:hover, nav button:hover {
+  background: linear-gradient(145deg, #fff, #e5f2fa);
+  border-color: #fff;
+  box-shadow: 0 3px 10px #285b861c;
+}
+nav :focus-visible { outline: 2px solid #4579a1; outline-offset: 2px; }
+.hero {
+  width: min(1050px, 92%);
+  height: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 64px);
+  padding-block: 16px 25px;
+  container-type: size;
+}
+.portrait {
+  position: relative;
+  width: min(100%, 510px, 90cqh);
+  justify-self: center;
+  aspect-ratio: 1;
+}
+.portrait img, .portrait canvas { position: absolute; width: 100%; inset: 0; }
+.portrait img { border-radius: 45%; }
+.portrait canvas { opacity: 0; filter: drop-shadow(0 20px 22px #39237728); }
+.portrait.ready img { opacity: 0; }
+.portrait.ready canvas { opacity: 1; }
+.name {
+  margin: 0;
+  font-size: min(clamp(48px, 8vw, 105px), 22cqh);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  color: #285b86;
+}
+.profile {
+  width: min(100%, 470px);
+  margin-top: clamp(16px, 6cqh, 46px);
+  color: #4579a1;
+}
+.profile details { border-bottom: 1px solid #dce8f1; }
+.profile summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(4px, 1.5cqh, 12px) 2px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(14px, min(1.75vw, 4cqh), 22px);
+  font-style: italic;
+  font-weight: 700;
+}
+.profile summary::-webkit-details-marker { display: none; }
+.profile summary::after {
+  content: "";
+  width: .35em;
+  height: .35em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.profile details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.profile-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 10px 2px;
+  display: grid;
+  gap: .55em;
+  max-height: min(245px, max(54px, calc(62cqh - 105px)));
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: clamp(12px, 1.15vw, 14px);
+  line-height: 1.55;
+  color: #000000;
+}
+.hero:has(details[open]) .portrait { width: min(100%, 510px, 90cqh); }
+dialog { color: inherit; border-radius: 24px; padding: 28px 36px; }
+dialog::backdrop { background: #31234d35; }
+dialog form { text-align: right; }
+dialog button { cursor: pointer; border: 0; background: transparent; font-size: 25px; }
+@media (max-width: 680px) and (orientation: portrait) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-block: 10px 16px;
+  }
+  .portrait { width: min(100%, 390px, max(0px, calc(100cqh - 245px))); }
+  .intro { width: min(100%, 340px); text-align: center; }
+  .name { font-size: min(15vw, 72px, 14cqh); }
+  .profile { text-align: left; }
+  .hero:has(details[open]) .portrait {
+    width: min(100%, 390px, max(0px, calc(100cqh - 245px - min(160px, max(54px, 23cqh)))));
+  }
+  .profile-lines { max-height: min(160px, max(54px, 23cqh)); }
+}
+.education-entry { font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
