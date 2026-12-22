@@ -194,3 +194,17 @@ html {
   .page-loader { transition: none; }
   .page-loader::before { animation: none; }
 }
+
+.page-loader-hint { display: none; }
+@media (max-width: 950px) and (pointer: coarse) {
+  .page-loader {
+    align-content: center;
+    gap: 12px;
+  }
+  .page-loader-hint {
+    display: block;
+    color: #285b86;
+    font-size: .8125rem;
+    text-align: center;
+  }
+}

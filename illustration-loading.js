@@ -8,6 +8,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   indicator.className = 'page-loader';
   indicator.setAttribute('role', 'status');
   indicator.setAttribute('aria-label', '页面加载中');
+  const hint = document.createElement('span');
+  hint.className = 'page-loader-hint';
+  hint.textContent = '建议pc端浏览';
+  indicator.append(hint);
   document.body.prepend(indicator);
 
   const illustrations = document.querySelectorAll('.portrait, .robot-scene, .interest-art');
