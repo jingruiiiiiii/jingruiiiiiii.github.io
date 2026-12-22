@@ -120,7 +120,7 @@ nav :focus-visible { outline: 2px solid #4579a1; outline-offset: 2px; }
   line-height: 1.55;
   color: #000000;
 }
-.hero:has(details[open]) .portrait { width: min(100%, 510px, 90cqh); }
+
 dialog { color: inherit; border-radius: 24px; padding: 28px 36px; }
 dialog::backdrop { background: #31234d35; }
 dialog form { text-align: right; }
@@ -129,15 +129,19 @@ dialog button { cursor: pointer; border: 0; background: transparent; font-size: 
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
+    --portrait-size: min(100cqw, 390px, max(0px, calc(100cqh - 245px)));
     gap: 6px;
     padding-block: 10px 16px;
   }
-  .portrait { width: min(100%, 390px, max(0px, calc(100cqh - 245px))); }
+  .hero .portrait { width: var(--portrait-size); }
   .intro { width: min(100%, 340px); text-align: center; }
-  .name { font-size: min(15vw, 72px, 14cqh); }
+  .name {
+    font-size: min(15vw, 72px, 14cqh);
+    translate: calc(var(--portrait-size) * .13) 0;
+  }
   .profile { text-align: left; }
-  .hero:has(details[open]) .portrait {
-    width: min(100%, 390px, max(0px, calc(100cqh - 245px - min(160px, max(54px, 23cqh)))));
+  .hero:has(details[open]) {
+    --portrait-size: min(100cqw, 390px, max(0px, calc(100cqh - 245px - min(160px, max(54px, 23cqh)))));
   }
   .profile-lines { max-height: min(160px, max(54px, 23cqh)); }
 }

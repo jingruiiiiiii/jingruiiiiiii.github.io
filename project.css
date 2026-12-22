@@ -198,3 +198,21 @@
   .project-turn.previous { justify-self: start; }
   .project-turn.next { justify-self: end; }
 }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .project-heading { position: relative; z-index: 1; }
+  .project-layout .drone-scene {
+    align-self: start;
+    height: calc(100% - 20px);
+    animation: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  html:not(.page-loading) .project-layout .drone-scene {
+    animation: drone-rise-mobile 3.4s cubic-bezier(.2, .65, .3, 1) both;
+  }
+}
+@keyframes drone-rise-mobile {
+  from { transform: translateY(20px); }
+  to { transform: translateY(0); }
+}
